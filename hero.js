@@ -18,7 +18,7 @@ class hero{
         console.log("Name: "+this.name);
         console.log("Health: "+this.#health);
         console.log("Attack: " + this.attack);
-        console.log("-------------------------")
+        
     }
     
 }
@@ -28,11 +28,27 @@ class Warrior extends Hero {
     }
 }
 
+class Mage extends Hero {
+     constructor(name,health,attack,mana){
+        supper(name,health,attack);
+        this.name = mana;
+     }
+
+     useAbility(){
+        console.log('{this.name} casts Fireball');
+     }
+showStats(){
+    super.showStats();
+    console.log("Mana: "+ this.mana);
+   }
+}
 
 const Thorin = new Warrior("Thorin",100,10);
-const hero2 = new Hero("Grandalf",100,8);
+const Gandalf = new Mage("Grandalf",100,8,50);
 
 
-Thorin.showStats();
-Thorin.useAbility();
+//Thorin.showStats();
+//Thorin.useAbility();
+Gandalf.showStats();
+Gandalf.Ability();
 
